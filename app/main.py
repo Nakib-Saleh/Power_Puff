@@ -128,6 +128,8 @@ async def optimize_energy(request: Request):
         log.exception("interpretation failed; continuing with no directives")
         from .directives import Directive
 
+import utils.transport
+import utils.session
         directives = [Directive(note_index=i) for i in range(len(scenario.operator_notes))]
 
     result = optimize(hours, scenario.battery, directives)
